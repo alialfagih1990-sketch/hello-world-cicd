@@ -1,3 +1,4 @@
+
 name: Hello World CI Pipeline
 
 on:
@@ -25,8 +26,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Check Python Version
-        run: python --version
-
       - name: Run Automated Tests
         run: python -m unittest -v
+
+      - name: Build Application Package
+        run: |
+          mkdir -p dist
+          zip -j dist/hello-world-app.zip app.py
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hello-world-app
+          path: dist/hello-world-app.zip
+          if-no-files-found: error
+          retention-days: 7
